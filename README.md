@@ -12,8 +12,6 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 |---|---|
 | ![Car detail page](docs/screenshots/car-detail.png) | ![Admin page](docs/screenshots/admin.png) |
 
-> The screenshots use placeholder pictures. Add real photos (see [Pictures](#pictures)) and replace them with your own.
-
 ## Features
 
 **For visitors**
