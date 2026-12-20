@@ -1,0 +1,2 @@
+# Netlify: send every URL to the React app so links like /cars or /models/5 work after a refresh
+/*    /index.html   200

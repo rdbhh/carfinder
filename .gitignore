@@ -1,0 +1,65 @@
+# Git Ignore File for Car Finder Project
+
+## Backend (Laravel)
+car-app-backend/vendor/
+car-app-backend/node_modules/
+car-app-backend/npm-debug.log
+car-app-backend/yarn-error.log
+
+# Laravel directory
+
+# Environment variables
+car-app-backend/.env
+car-app-backend/.env.backup
+car-app-backend/.env.*.backup
+
+# IDE
+car-app-backend/.vscode/
+car-app-backend/.idea/
+car-app-backend/*.swp
+car-app-backend/*.swo
+
+# OS
+car-app-backend/.DS_Store
+car-app-backend/Thumbs.db
+
+# Database
+car-app-backend/database/*.sqlite
+car-app-backend/database/*.sqlite-journal
+
+# Testing
+car-app-backend/coverage/
+car-app-backend/.phpUnit.result.cache
+
+## Frontend (React)
+car-app-frontend/node_modules/
+car-app-frontend/dist/
+car-app-frontend/.env.local
+car-app-frontend/.env.*.local
+car-app-frontend/npm-debug.log*
+car-app-frontend/yarn-debug.log*
+car-app-frontend/yarn-error.log*
+
+# IDE
+car-app-frontend/.vscode/
+car-app-frontend/.idea/
+
+# OS
+car-app-frontend/.DS_Store
+car-app-frontend/Thumbs.db
+
+# Testing
+car-app-frontend/coverage/
+
+## Root Level
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.swp
+*.swo
+.env.local
+.env.*.local
+
+# Local backups from the redesign
+_backup_before_redesign/

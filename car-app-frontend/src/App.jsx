@@ -1,0 +1,47 @@
+import { useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import FavoritesProvider from "./context/FavoritesProvider";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Cars from "./pages/Cars";
+import Brand from "./pages/Brand";
+import Model from "./pages/Model";
+import Favorites from "./pages/Favorites";
+import Admin from "./pages/Admin";
+import NotFound from "./pages/NotFound";
+import "./App.css";
+
+/** Start every page at the top when the route changes. */
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+function App() {
+  return (
+    <Router>
+      <FavoritesProvider>
+        <ScrollToTop />
+        <Navbar />
+        <main className="main">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/cars" element={<Cars />} />
+            <Route path="/brand/:id" element={<Brand />} />
+            <Route path="/models/:id" element={<Model />} />
+            <Route path="/favorites" element={<Favorites />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </FavoritesProvider>
+    </Router>
+  );
+}
+
+export default App;
