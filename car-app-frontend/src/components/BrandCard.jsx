@@ -7,7 +7,7 @@ function BrandCard({ brand }) {
   return (
     <Link to={`/brand/${brand.id}`} className="brand-card">
       <div className="brand-logo-container">
-        <BrandLogo brand={brand} size={64} />
+        <BrandLogo brand={brand} size={48} />
       </div>
       <h3>{brand.name}</h3>
       {count != null && (

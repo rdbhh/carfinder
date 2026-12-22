@@ -1,3 +1,4 @@
+import { SearchX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import FilterBar from "../components/FilterBar";
@@ -86,9 +87,9 @@ function Cars() {
 
           {models.length === 0 ? (
             <div className="empty-state">
-              <div className="empty-icon" aria-hidden="true">🔎</div>
+              <SearchX className="empty-icon" size={28} strokeWidth={1.5} aria-hidden="true" />
               <h3>No cars match your search</h3>
-              <p>Try a different word or remove a filter.</p>
+              <p>Try a different word or remove a filter</p>
               {hasFilters && (
                 <button type="button" onClick={resetFilters} className="btn btn-primary">
                   Reset filters

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Search } from "lucide-react";
 import BrandCard from "../components/BrandCard";
 import ModelCard from "../components/ModelCard";
 import ErrorMessage from "../components/ErrorMessage";
@@ -8,12 +9,12 @@ import { useAsync } from "../hooks/useAsync";
 import { getBrands, getModels } from "../services/api";
 
 const BODY_SHORTCUTS = [
-  { label: "SUVs", icon: "🚙", params: "body_type=SUV" },
-  { label: "Sedans", icon: "🚘", params: "body_type=Sedan" },
-  { label: "Coupes", icon: "🏎️", params: "body_type=Coupe" },
-  { label: "Trucks", icon: "🛻", params: "body_type=Truck" },
-  { label: "Electric", icon: "⚡", params: "fuel=Electric" },
-  { label: "Hybrid", icon: "🔋", params: "fuel=Hybrid" },
+  { label: "SUVs", params: "body_type=SUV" },
+  { label: "Sedans", params: "body_type=Sedan" },
+  { label: "Coupes", params: "body_type=Coupe" },
+  { label: "Trucks", params: "body_type=Truck" },
+  { label: "Electric", params: "fuel=Electric" },
+  { label: "Hybrid", params: "fuel=Hybrid" },
 ];
 
 function Home() {
@@ -36,48 +37,46 @@ function Home() {
     <>
       <section className="hero">
         <div className="hero-inner">
-          <p className="hero-eyebrow">Your next car starts here</p>
-          <h1>Find the car that fits your life</h1>
-          <p className="hero-sub">
-            Compare brands, specs and price ranges in one place. Save your favorites and decide with confidence.
-          </p>
+          <div className="hero-text">
+            <h1>Compare cars by spec and price</h1>
+            <p className="hero-sub">
+              {brandsReq.data
+                ? `${totalCars} models from ${brands.length} brands, each with its price range, specs and a monthly payment estimate.`
+                : "Every model with its price range, specs and a monthly payment estimate."}
+            </p>
 
-          <form className="hero-search" onSubmit={handleSearch} role="search">
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search a brand or model, e.g. Tesla or X5"
-              aria-label="Search cars"
-            />
-            <button type="submit" className="btn btn-primary">Search</button>
-          </form>
+            <form className="hero-search" onSubmit={handleSearch} role="search">
+              <Search className="hero-search-icon" size={18} strokeWidth={1.5} aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Brand or model, e.g. Tesla or X5"
+                aria-label="Search cars"
+              />
+              <button type="submit" className="btn btn-primary">Search</button>
+            </form>
 
-          {brandsReq.data && (
-            <ul className="hero-stats">
-              <li><strong>{totalCars}</strong> cars</li>
-              <li><strong>{brands.length}</strong> brands</li>
-              <li><strong>Free</strong> to explore</li>
-            </ul>
-          )}
+            <nav className="shortcut-row" aria-label="Quick picks">
+              {BODY_SHORTCUTS.map((s) => (
+                <Link key={s.label} to={`/cars?${s.params}`} className="shortcut">
+                  {s.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <Link to="/cars?q=e-tron" className="hero-visual">
+            <img src="/cars/audi-e-tron-gt.jpg" alt="Audi e-tron GT on a mountain road" />
+            <span className="hero-caption">
+              <span>Audi e-tron GT</span>
+              <span className="hero-caption-meta">Electric, 523 hp</span>
+            </span>
+          </Link>
         </div>
       </section>
 
       <div className="page-container">
-        <section className="section">
-          <div className="section-header">
-            <h2>Quick picks</h2>
-          </div>
-          <div className="shortcut-row">
-            {BODY_SHORTCUTS.map((s) => (
-              <Link key={s.label} to={`/cars?${s.params}`} className="shortcut">
-                <span className="shortcut-icon" aria-hidden="true">{s.icon}</span>
-                {s.label}
-              </Link>
-            ))}
-          </div>
-        </section>
-
         <section className="section">
           <div className="section-header">
             <h2>Browse by brand</h2>
@@ -92,7 +91,7 @@ function Home() {
           ) : brandsReq.loading && !brandsReq.data ? (
             <BrandSkeletons />
           ) : brands.length === 0 ? (
-            <div className="empty-state"><p>No brands yet.</p></div>
+            <div className="empty-state"><p>No brands yet</p></div>
           ) : (
             <div className="brand-grid">
               {brands.map((brand) => (
@@ -105,7 +104,9 @@ function Home() {
         <section className="section">
           <div className="section-header">
             <h2>Latest additions</h2>
-            <Link to="/cars" className="section-link">View all cars →</Link>
+            <Link to="/cars" className="section-link">
+              View all cars <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+            </Link>
           </div>
 
           {latestReq.error ? (

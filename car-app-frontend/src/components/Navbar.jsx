@@ -1,4 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
+import { Heart } from "lucide-react";
 import { useFavorites } from "../context/favorites";
 
 function Navbar() {
@@ -7,16 +8,17 @@ function Navbar() {
   return (
     <header className="navbar">
       <div className="nav-container">
-        <Link to="/" className="nav-logo">
-          <span className="nav-logo-icon" aria-hidden="true">🚗</span>
-          Car<span>Finder</span>
+        <Link to="/" className="nav-logo" aria-label="CarFinder home">
+          <span className="nav-logo-mark" aria-hidden="true" />
+          CarFinder
         </Link>
 
         <nav className="nav-links" aria-label="Main">
           <NavLink to="/" end className="nav-link">Home</NavLink>
           <NavLink to="/cars" className="nav-link">Browse cars</NavLink>
           <NavLink to="/favorites" className="nav-link">
-            <span aria-hidden="true">♥</span> Favorites
+            <Heart size={16} strokeWidth={1.5} aria-hidden="true" />
+            Favorites
             {count > 0 && <span className="nav-badge">{count}</span>}
           </NavLink>
           <NavLink to="/admin" className="nav-link nav-link-admin">Admin</NavLink>

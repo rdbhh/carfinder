@@ -1,3 +1,4 @@
+import { KeyRound, Plus, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import CarImage from "../components/CarImage";
 import { useAsync } from "../hooks/useAsync";
@@ -46,7 +47,7 @@ function Modal({ title, onClose, children }) {
       >
         <div className="modal-header">
           <h2>{title}</h2>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close">✕</button>
+          <button type="button" className="icon-btn" onClick={onClose} aria-label="Close"><X size={18} strokeWidth={1.5} aria-hidden="true" /></button>
         </div>
         {children}
       </div>
@@ -75,7 +76,7 @@ function AdminLogin({ onLogin }) {
       await checkAdminKey(key.trim());
       onLogin(key.trim());
     } catch (err) {
-      setError(err.status === 401 ? "That admin key is not correct." : err.message);
+      setError(err.status === 401 ? "That admin key is not correct" : err.message);
     } finally {
       setBusy(false);
     }
@@ -84,7 +85,7 @@ function AdminLogin({ onLogin }) {
   return (
     <div className="page-container">
       <form className="auth-card" onSubmit={submit}>
-        <div className="auth-icon" aria-hidden="true">🔐</div>
+        <KeyRound className="auth-icon" size={24} strokeWidth={1.5} aria-hidden="true" />
         <h1>Admin area</h1>
         <p>
           Enter the admin key to manage cars. It is the <code>ADMIN_KEY</code> value in the backend{" "}
@@ -166,7 +167,7 @@ function CarForm({ car, brands, adminKey, onSaved, onClose, onUnauthorized }) {
         onUnauthorized();
       } else {
         setErrors(firstErrors(err.errors));
-        setBanner(err.errors ? "Please fix the highlighted fields." : err.message);
+        setBanner(err.errors ? "Please fix the highlighted fields" : err.message);
       }
     } finally {
       setBusy(false);
@@ -302,7 +303,7 @@ function BrandForm({ adminKey, onSaved, onClose, onUnauthorized }) {
         onUnauthorized();
       } else {
         setErrors(firstErrors(err.errors));
-        setBanner(err.errors ? "Please fix the highlighted fields." : err.message);
+        setBanner(err.errors ? "Please fix the highlighted fields" : err.message);
       }
     } finally {
       setBusy(false);
@@ -393,14 +394,14 @@ function Dashboard({ adminKey, onLogout }) {
 
   const handleSaved = (car, wasEditing) => {
     setEditing(null);
-    setToast({ type: "success", message: `${car.name} was ${wasEditing ? "updated" : "added"}.` });
+    setToast({ type: "success", message: `${car.name} was ${wasEditing ? "updated" : "added"}` });
     refresh();
   };
 
   const handleDelete = async (car) => {
     try {
       await deleteModel(car.id, adminKey);
-      setToast({ type: "success", message: `${car.name} was deleted.` });
+      setToast({ type: "success", message: `${car.name} was deleted` });
       setConfirmId(null);
       refresh();
     } catch (err) {
@@ -418,10 +419,10 @@ function Dashboard({ adminKey, onLogout }) {
         </div>
         <div className="header-actions">
           <button type="button" className="btn btn-outline" onClick={() => setAddingBrand(true)}>
-            + Add brand
+            <Plus size={16} strokeWidth={1.5} aria-hidden="true" /> Add brand
           </button>
           <button type="button" className="btn btn-primary" onClick={() => setEditing("new")}>
-            + Add car
+            <Plus size={16} strokeWidth={1.5} aria-hidden="true" /> Add car
           </button>
           <button type="button" className="btn btn-ghost" onClick={onLogout}>Sign out</button>
         </div>
@@ -430,8 +431,8 @@ function Dashboard({ adminKey, onLogout }) {
       {toast && <div className={`toast toast-${toast.type}`} role="status">{toast.message}</div>}
 
       <div className="stat-row">
-        <div className="stat-card"><span>{cars.length}</span>Cars</div>
-        <div className="stat-card"><span>{brands.length}</span>Brands</div>
+        <div className="stat-card"><span>{cars.length}</span>cars</div>
+        <div className="stat-card"><span>{brands.length}</span>brands</div>
       </div>
 
       {carsReq.error && (
@@ -445,7 +446,7 @@ function Dashboard({ adminKey, onLogout }) {
         <input
           type="search"
           className="input"
-          placeholder="Filter the table…"
+          placeholder="Filter the table"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           aria-label="Filter cars"
@@ -469,7 +470,7 @@ function Dashboard({ adminKey, onLogout }) {
               <tr><td colSpan="6" className="table-message">Loading…</td></tr>
             )}
             {carsReq.data && visible.length === 0 && (
-              <tr><td colSpan="6" className="table-message">No cars found.</td></tr>
+              <tr><td colSpan="6" className="table-message">No cars found</td></tr>
             )}
             {visible.map((car) => (
               <tr key={car.id}>
@@ -531,7 +532,7 @@ function Dashboard({ adminKey, onLogout }) {
           adminKey={adminKey}
           onSaved={(brand) => {
             setAddingBrand(false);
-            setToast({ type: "success", message: `${brand.name} was added. You can now add cars to it.` });
+            setToast({ type: "success", message: `${brand.name} was added. You can now add cars to it` });
             refresh();
           }}
           onClose={() => setAddingBrand(false)}

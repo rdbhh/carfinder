@@ -20,22 +20,6 @@ export const logoUrl = (logo) => {
   return `/logos/${logo}`;
 };
 
-export const fuelIcon = {
-  Gasoline: "⛽",
-  Diesel: "🛢️",
-  Hybrid: "🔋",
-  Electric: "⚡",
-};
-
-/** Stable hue (0-359) for a string, used to colour image placeholders */
-export const hueFromString = (text = "") => {
-  let hash = 0;
-  for (let i = 0; i < text.length; i++) {
-    hash = text.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  return Math.abs(hash) % 360;
-};
-
 /** Monthly payment for a loan (standard amortisation formula) */
 export const monthlyPayment = (price, downPct, months, aprPct) => {
   const principal = price * (1 - downPct / 100);

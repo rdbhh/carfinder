@@ -1,3 +1,4 @@
+import { SearchX } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import BrandLogo from "../components/BrandLogo";
@@ -83,7 +84,7 @@ function Brand() {
 
       {visible.length === 0 ? (
         <div className="empty-state">
-          <div className="empty-icon" aria-hidden="true">🔎</div>
+          <SearchX className="empty-icon" size={28} strokeWidth={1.5} aria-hidden="true" />
           <h3>No models match your filters</h3>
           {hasFilters && (
             <button type="button" onClick={resetFilters} className="btn btn-primary">

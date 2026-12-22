@@ -7,7 +7,8 @@ import ModelCard from "../components/ModelCard";
 import { useFavorites } from "../context/favorites";
 import { useAsync } from "../hooks/useAsync";
 import { getModelById, getModelsByBrand } from "../services/api";
-import { fuelIcon, formatPrice, formatRange, monthlyPayment } from "../utils/format";
+import { Heart } from "lucide-react";
+import { formatPrice, formatRange, monthlyPayment } from "../utils/format";
 
 /** Small interactive loan estimator (down payment, term and interest rate). */
 function FinanceCalculator({ price }) {
@@ -21,7 +22,7 @@ function FinanceCalculator({ price }) {
   return (
     <section className="detail-section calculator">
       <h2>Estimate your monthly payment</h2>
-      <p>Based on a price of {formatPrice(Math.round(price))}. This is only an estimate.</p>
+      <p>Based on a price of {formatPrice(Math.round(price))}, the middle of the range. This is only an estimate.</p>
 
       <div className="calc-grid">
         <label>
@@ -102,12 +103,12 @@ function Model() {
       : model.price_min ?? model.price_max;
 
   const specs = [
-    { icon: "📅", label: "Year", value: model.year },
-    { icon: fuelIcon[model.fuel] || "⛽", label: "Fuel", value: model.fuel },
-    { icon: "🚘", label: "Body type", value: model.body_type },
-    { icon: "🐎", label: "Power", value: model.horsepower && `${model.horsepower} hp` },
-    { icon: "💺", label: "Seats", value: model.seats },
-    { icon: "⚙️", label: "Transmission", value: model.transmission },
+    { label: "Year", value: model.year },
+    { label: "Fuel", value: model.fuel },
+    { label: "Body type", value: model.body_type },
+    { label: "Power", value: model.horsepower && `${model.horsepower} hp` },
+    { label: "Seats", value: model.seats },
+    { label: "Transmission", value: model.transmission },
   ].filter((s) => s.value);
 
   return (
@@ -126,7 +127,7 @@ function Model() {
 
       <div className="detail-grid">
         <div className="detail-media">
-          <CarImage src={model.image} name={model.name} brand={brand?.name} className="detail-image" />
+          <CarImage src={model.image} name={model.name} brand={brand?.name} className="detail-image" eager />
         </div>
 
         <div className="detail-main">
@@ -154,7 +155,8 @@ function Model() {
               onClick={() => toggleFavorite({ ...model, brand })}
               aria-pressed={favorite}
             >
-              {favorite ? "♥ Saved to favorites" : "♡ Add to favorites"}
+              <Heart size={16} strokeWidth={1.5} fill={favorite ? "currentColor" : "none"} aria-hidden="true" />
+              {favorite ? "Saved to favorites" : "Add to favorites"}
             </button>
             {brand && (
               <Link to={`/brand/${brand.id}`} className="btn btn-outline">
@@ -171,11 +173,8 @@ function Model() {
           <dl className="spec-grid">
             {specs.map((s) => (
               <div className="spec" key={s.label}>
-                <span className="spec-icon" aria-hidden="true">{s.icon}</span>
-                <div>
-                  <dt>{s.label}</dt>
-                  <dd>{s.value}</dd>
-                </div>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
               </div>
             ))}
           </dl>

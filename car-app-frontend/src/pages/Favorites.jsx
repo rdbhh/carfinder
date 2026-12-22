@@ -1,3 +1,4 @@
+import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import ModelCard from "../components/ModelCard";
 import { useFavorites } from "../context/favorites";
@@ -23,9 +24,9 @@ function Favorites() {
 
       {favorites.length === 0 ? (
         <div className="empty-state">
-          <div className="empty-icon" aria-hidden="true">♡</div>
+          <Heart className="empty-icon" size={28} strokeWidth={1.5} aria-hidden="true" />
           <h3>No favorites yet</h3>
-          <p>Tap the heart on any car to save it here.</p>
+          <p>Tap the heart on any car to save it here</p>
           <Link to="/cars" className="btn btn-primary">Browse cars</Link>
         </div>
       ) : (

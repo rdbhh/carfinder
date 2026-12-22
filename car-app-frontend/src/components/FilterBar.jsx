@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import { FUELS, BODY_TYPES } from "../utils/format";
 
 /**
@@ -10,10 +11,10 @@ function FilterBar({ values, onChange, brands }) {
   return (
     <div className="filter-bar">
       <div className="search-wrap">
-        <span className="search-icon" aria-hidden="true">🔍</span>
+        <Search className="search-icon" size={16} strokeWidth={1.5} aria-hidden="true" />
         <input
           type="search"
-          placeholder="Search by name..."
+          placeholder="Search by name"
           value={values.q ?? ""}
           onChange={(e) => onChange("q", e.target.value)}
           className="search-input"
