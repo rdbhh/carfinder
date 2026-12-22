@@ -85,7 +85,7 @@ function Home() {
 
           {brandsReq.error ? (
             <ErrorMessage
-              message={`${brandsReq.error} (expected at http://127.0.0.1:8000)`}
+              message={`${brandsReq.error} (expected at http://127.0.0.1:8001)`}
               onRetry={brandsReq.reload}
             />
           ) : brandsReq.loading && !brandsReq.data ? (

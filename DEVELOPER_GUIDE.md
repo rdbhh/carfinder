@@ -30,7 +30,7 @@ Car Finder is a full-stack web application for browsing and filtering car brands
 ```
 ┌─────────────────┐
 │   React App     │     Browser
-│  (localhost:5173)│
+│  (localhost:5174)│
 └────────┬────────┘
          │
       FETCH │ CORS
@@ -46,7 +46,7 @@ Car Finder is a full-stack web application for browsing and filtering car brands
                           │
     ┌──────────────────────▼──┐
     │   Laravel API Server     │
-    │  (http://127.0.0.1:8000) │
+    │  (http://127.0.0.1:8001) │
     └──────────────────────────┘
          │          │
          ├──────────┼─────────────┐
@@ -143,7 +143,7 @@ Car Finder is a full-stack web application for browsing and filtering car brands
 1. Home.jsx renders
    └─> useEffect runs
        └─> calls getBrands() from api.js
-           └─> fetch() to http://127.0.0.1:8000/api/brands
+           └─> fetch() to http://127.0.0.1:8001/api/brands
                └─> BrandController.index()
                    └─> Brand::all() from database
                        └─> returns JSON
@@ -272,7 +272,7 @@ public function store(StoreMyRequest $request) {
 
 **Using cURL:**
 ```bash
-curl -X GET http://127.0.0.1:8000/api/brands \
+curl -X GET http://127.0.0.1:8001/api/brands \
   -H "Content-Type: application/json"
 ```
 
@@ -283,7 +283,7 @@ curl -X GET http://127.0.0.1:8000/api/brands \
 
 **Using JavaScript Console:**
 ```js
-fetch('http://127.0.0.1:8000/api/brands')
+fetch('http://127.0.0.1:8001/api/brands')
   .then(r => r.json())
   .then(data => console.log(data))
 ```

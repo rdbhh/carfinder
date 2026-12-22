@@ -1,6 +1,6 @@
 # CarFinder API
 
-Base URL (local): `http://127.0.0.1:8000/api`
+Base URL (local): `http://127.0.0.1:8001/api`
 
 ## Response format
 
@@ -121,9 +121,9 @@ Delete a car (and its uploaded picture, if any).
 ## Quick test with curl
 
 ```bash
-curl "http://127.0.0.1:8000/api/models?fuel=Electric&sort=price_asc"
+curl "http://127.0.0.1:8001/api/models?fuel=Electric&sort=price_asc"
 
-curl -X POST http://127.0.0.1:8000/api/admin/models \
+curl -X POST http://127.0.0.1:8001/api/admin/models \
   -H "X-Admin-Key: your-key" -H "Accept: application/json" \
   -F brand_id=1 -F name="iX" -F year=2024 -F fuel=Electric -F price_min=85000 -F price_max=110000
 ```

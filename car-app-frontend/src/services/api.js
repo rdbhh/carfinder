@@ -1,5 +1,5 @@
 // Set VITE_API_URL in .env to point the app at another API (e.g. a deployed one)
-const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api").replace(/\/$/, "");
+const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8001/api").replace(/\/$/, "");
 
 /**
  * Small wrapper around fetch:

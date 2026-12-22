@@ -70,7 +70,7 @@ Create an empty MySQL database called `carfinder`, then check the `DB_*` lines i
 ```bash
 php artisan migrate --seed
 php artisan storage:link      # makes uploaded pictures reachable
-php artisan serve             # http://127.0.0.1:8000
+php artisan serve             # http://127.0.0.1:8001
 ```
 
 ### 2. Frontend
@@ -78,14 +78,14 @@ php artisan serve             # http://127.0.0.1:8000
 ```bash
 cd car-app-frontend
 npm install
-npm run dev                   # http://localhost:5173
+npm run dev                   # http://localhost:5174
 ```
 
-The frontend calls `http://127.0.0.1:8000/api` by default. To use another API, copy `.env.example` to `.env` and change `VITE_API_URL`.
+The frontend calls `http://127.0.0.1:8001/api` by default. To use another API, copy `.env.example` to `.env` and change `VITE_API_URL`.
 
 ### 3. Admin page
 
-Open `http://localhost:5173/admin` and sign in with the `ADMIN_KEY` from the backend `.env`.
+Open `http://localhost:5174/admin` and sign in with the `ADMIN_KEY` from the backend `.env`.
 
 ## Pictures
 
@@ -95,7 +95,7 @@ Only use pictures you have the right to use (for example from Unsplash, Pexels o
 
 ## API
 
-Base URL: `http://127.0.0.1:8000/api`. Full details in [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
+Base URL: `http://127.0.0.1:8001/api`. Full details in [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
 
 | Method | Endpoint | Description |
 |---|---|---|

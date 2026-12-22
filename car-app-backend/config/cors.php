@@ -23,7 +23,8 @@ return [
         explode(',', env('FRONTEND_URL', 'http://localhost:5173,http://127.0.0.1:5173'))
     ))),
 
-    'allowed_origins_patterns' => [],
+    // Any local dev port (Vite moves to 5174, 5175... when 5173 is taken)
+    'allowed_origins_patterns' => ['#^http://(localhost|127\.0\.0\.1):\d+$#'],
 
     'allowed_headers' => ['*'],
 

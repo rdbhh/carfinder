@@ -97,7 +97,7 @@ php artisan db:seed
 ```bash
 php artisan serve
 ```
-Backend will run on: `http://127.0.0.1:8000`
+Backend will run on: `http://127.0.0.1:8001`
 
 ### Step 2: Frontend Setup
 
@@ -115,7 +115,7 @@ npm install
 ```bash
 npm run dev
 ```
-Frontend will run on: `http://localhost:5173`
+Frontend will run on: `http://localhost:5174`
 
 ## Running Together
 
@@ -133,7 +133,7 @@ cd car-app-frontend
 npm run dev
 ```
 
-Then visit: `http://localhost:5173`
+Then visit: `http://localhost:5174`
 
 ## Features Walkthrough
 

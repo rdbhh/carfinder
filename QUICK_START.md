@@ -25,14 +25,14 @@ You also need an empty MySQL database named `carfinder` (create it in phpMyAdmin
 ```bash
 # terminal 1
 cd car-app-backend
-php artisan serve             # http://127.0.0.1:8000
+php artisan serve             # http://127.0.0.1:8001
 
 # terminal 2
 cd car-app-frontend
-npm run dev                   # http://localhost:5173
+npm run dev                   # http://localhost:5174
 ```
 
-Admin page: http://localhost:5173/admin (sign in with `ADMIN_KEY`).
+Admin page: http://localhost:5174/admin (sign in with `ADMIN_KEY`).
 
 ## Common problems
 
