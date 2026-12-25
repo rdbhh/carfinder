@@ -1,11 +1,14 @@
 import { Link } from "react-router-dom";
-import { Heart } from "lucide-react";
+import { Check, Heart, Plus } from "lucide-react";
 import CarImage from "./CarImage";
+import { MAX_COMPARE, useCompare } from "../context/compare";
 import { useFavorites } from "../context/favorites";
 import { formatPrice } from "../utils/format";
 
 function ModelCard({ model }) {
   const { isFavorite, toggleFavorite } = useFavorites();
+  const { isCompared, toggleCompare, isFull } = useCompare();
+  const compared = isCompared(model.id);
   const favorite = isFavorite(model.id);
   const brandName = model.brand?.name;
   const from = formatPrice(model.price_min);
@@ -38,6 +41,19 @@ function ModelCard({ model }) {
           </div>
         </div>
       </Link>
+
+      <button
+        type="button"
+        className={`compare-btn ${compared ? "active" : ""}`}
+        onClick={() => toggleCompare(model.id)}
+        disabled={isFull && !compared}
+        aria-pressed={compared}
+        aria-label={`Compare ${model.name}`}
+        title={isFull && !compared ? `You can compare up to ${MAX_COMPARE} cars` : undefined}
+      >
+        {compared ? <Check size={14} aria-hidden="true" /> : <Plus size={14} aria-hidden="true" />}
+        Compare
+      </button>
 
       <button
         type="button"

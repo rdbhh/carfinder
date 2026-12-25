@@ -4,11 +4,12 @@ import BrandLogo from "../components/BrandLogo";
 import CarImage from "../components/CarImage";
 import ErrorMessage from "../components/ErrorMessage";
 import ModelCard from "../components/ModelCard";
+import { MAX_COMPARE, useCompare } from "../context/compare";
 import { useFavorites } from "../context/favorites";
 import { useAsync } from "../hooks/useAsync";
 import { getModelById, getModelsByBrand } from "../services/api";
-import { Heart } from "lucide-react";
-import { formatPrice, formatRange, monthlyPayment } from "../utils/format";
+import { Check, Heart, Plus } from "lucide-react";
+import { carSpecs, formatPrice, formatRange, monthlyPayment } from "../utils/format";
 
 /** Small interactive loan estimator (down payment, term and interest rate). */
 function FinanceCalculator({ price }) {
@@ -56,6 +57,7 @@ function FinanceCalculator({ price }) {
 function Model() {
   const { id } = useParams();
   const { isFavorite, toggleFavorite } = useFavorites();
+  const { isCompared, toggleCompare, isFull } = useCompare();
 
   const { data: model, loading, error, reload } = useAsync(() => getModelById(id), id);
 
@@ -92,6 +94,7 @@ function Model() {
 
   const brand = model.brand;
   const favorite = isFavorite(model.id);
+  const compared = isCompared(model.id);
   const related = (relatedReq.data || [])
     .filter((m) => m.id !== model.id)
     .slice(0, 3)
@@ -102,14 +105,7 @@ function Model() {
       ? (model.price_min + model.price_max) / 2
       : model.price_min ?? model.price_max;
 
-  const specs = [
-    { label: "Year", value: model.year },
-    { label: "Fuel", value: model.fuel },
-    { label: "Body type", value: model.body_type },
-    { label: "Power", value: model.horsepower && `${model.horsepower} hp` },
-    { label: "Seats", value: model.seats },
-    { label: "Transmission", value: model.transmission },
-  ].filter((s) => s.value);
+  const specs = carSpecs(model).filter((s) => s.value);
 
   return (
     <div className="page-container">
@@ -158,6 +154,17 @@ function Model() {
             >
               <Heart size={16} strokeWidth={1.5} fill={favorite ? "currentColor" : "none"} aria-hidden="true" />
               {favorite ? "Saved to favorites" : "Add to favorites"}
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => toggleCompare(model.id)}
+              disabled={isFull && !compared}
+              aria-pressed={compared}
+              title={isFull && !compared ? `You can compare up to ${MAX_COMPARE} cars` : undefined}
+            >
+              {compared ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
+              Compare
             </button>
             {brand && (
               <Link to={`/brand/${brand.id}`} className="btn btn-outline">

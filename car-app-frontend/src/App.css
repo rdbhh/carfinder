@@ -578,6 +578,150 @@
   color: var(--accent);
 }
 
+/* ---------- Compare ---------- */
+.compare-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  height: 36px;
+  padding: 0 12px 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-control);
+  background: rgb(255 255 255 / 0.94);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.compare-btn:hover:not(:disabled) {
+  background: #fff;
+  color: var(--ink);
+}
+.compare-btn.active,
+.compare-btn.active:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.compare-btn:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* last in the page and sticky, so it never covers the footer */
+.compare-tray {
+  position: sticky;
+  bottom: 0;
+  z-index: 90;
+  background: var(--surface);
+  border-top: 1px solid var(--line-strong);
+}
+.compare-tray-inner {
+  max-width: 1280px;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 8px 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.compare-tray p {
+  margin-right: auto;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+
+.compare-scroll {
+  overflow-x: auto;
+}
+.compare-table {
+  --label: 140px;
+  width: 100%;
+  min-width: calc(var(--label) + var(--cars) * 200px);
+  max-width: calc(var(--label) + var(--cars) * 400px);
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+}
+/* the row labels stay in view when the cars scroll sideways */
+.compare-table thead td,
+.compare-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg);
+}
+.compare-table thead td {
+  width: var(--label);
+}
+.compare-table thead th {
+  padding: 0 0 20px 20px;
+  vertical-align: top;
+  font-weight: 400;
+}
+.compare-car {
+  position: relative;
+}
+.compare-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--raised);
+}
+.compare-media .car-image {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+/* brand and name are right below the picture */
+.compare-media .placeholder-brand,
+.compare-media .placeholder-name {
+  display: none;
+}
+.compare-name {
+  display: block;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+.compare-table tbody tr {
+  border-bottom: 1px solid var(--line-strong);
+}
+.compare-table tbody tr:first-child {
+  border-top: 2px solid var(--ink);
+}
+.compare-table tbody th {
+  padding: 14px 0;
+  vertical-align: top;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.compare-table tbody td {
+  padding: 14px 0 14px 20px;
+  vertical-align: top;
+  font-family: var(--mono);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.compare-best {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--success);
+}
+.compare-missing {
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--muted);
+}
+
 /* ---------- Image placeholder ---------- */
 .car-image-placeholder {
   width: 100%;
@@ -1275,6 +1419,13 @@ input[type="file"].input {
   }
 }
 
+@media (max-width: 820px) {
+  /* no room for it next to a seller's links: the tray leads to the page */
+  .nav-link-compare {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .page-container {
     padding: 28px 20px 72px;
@@ -1303,6 +1454,30 @@ input[type="file"].input {
   }
   .nav-links .nav-link:first-child {
     display: none;
+  }
+  .compare-tray-inner {
+    padding: 8px 20px;
+  }
+  .compare-table {
+    --label: 96px;
+    min-width: calc(var(--label) + var(--cars) * 104px);
+  }
+  .compare-table thead th,
+  .compare-table tbody td {
+    padding-left: 12px;
+  }
+  .compare-table tbody td,
+  .compare-table tbody th {
+    font-size: 0.8125rem;
+  }
+  .compare-name {
+    font-size: 1rem;
+  }
+  .compare-car .favorite-btn {
+    top: 4px;
+    right: 4px;
+    width: 28px;
+    height: 28px;
   }
   .hero-inner {
     padding: 32px 20px 40px;

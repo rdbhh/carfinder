@@ -20,6 +20,7 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 - Car detail page: picture, specifications, price range, description, more cars from the same brand
 - Monthly payment estimator (down payment, term and interest rate)
 - Favorites saved in the browser, with a live counter in the navbar
+- Compare page: up to three cars side by side by spec and price
 - Loading skeletons, empty states, error messages with a retry button, responsive layout
 
 **Accounts**
@@ -51,9 +52,9 @@ cars/
 │   └── routes/api.php
 └── car-app-frontend/     React app (Vite)
     └── src/
-        ├── pages/         Home, Cars, Brand, Model, Favorites, Login, Register, MyCars, Admin, ...
+        ├── pages/         Home, Cars, Brand, Model, Favorites, Compare, Login, Register, MyCars, Admin, ...
         ├── components/    Navbar, ModelCard, BrandCard, FilterBar, CarImage, ...
-        ├── context/       auth (who is logged in), favorites (localStorage)
+        ├── context/       auth (who is logged in), favorites and compare (localStorage)
         ├── hooks/         useAsync (data loading)
         └── services/api.js
 ```
@@ -137,7 +138,7 @@ Endpoints that need an account expect the header `Authorization: Bearer <token>`
 
 - Email verification for new accounts
 - Pagination, and automated tests for the UI (the API has PHPUnit tests: `php artisan test`)
-- Image resizing for uploads, and a compare-two-cars view
+- Image resizing for uploads
 
 ## Notes
 

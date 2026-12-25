@@ -1,10 +1,12 @@
 import { Link, NavLink } from "react-router-dom";
 import { Heart } from "lucide-react";
 import { useAuth } from "../context/auth";
+import { useCompare } from "../context/compare";
 import { useFavorites } from "../context/favorites";
 
 function Navbar() {
   const { count } = useFavorites();
+  const { count: compareCount } = useCompare();
   const { user, loading, logout } = useAuth();
 
   return (
@@ -22,6 +24,10 @@ function Navbar() {
             <Heart size={16} strokeWidth={1.5} aria-hidden="true" />
             Favorites
             {count > 0 && <span className="nav-badge">{count}</span>}
+          </NavLink>
+          <NavLink to="/compare" className="nav-link nav-link-compare">
+            Compare
+            {compareCount > 0 && <span className="nav-badge">{compareCount}</span>}
           </NavLink>
           {user?.role === "seller" && <NavLink to="/my-cars" className="nav-link">My cars</NavLink>}
           {user?.role === "admin" && <NavLink to="/admin" className="nav-link">Admin</NavLink>}

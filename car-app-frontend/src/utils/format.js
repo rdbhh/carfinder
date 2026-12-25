@@ -13,6 +13,16 @@ export const formatRange = (min, max) => {
   return a || b || "Price on request";
 };
 
+/** The spec sheet of a car, always the same rows in the same order (a value can be missing). */
+export const carSpecs = (car) => [
+  { label: "Year", value: car.year },
+  { label: "Fuel", value: car.fuel },
+  { label: "Body type", value: car.body_type },
+  { label: "Power", value: car.horsepower && `${car.horsepower} hp` },
+  { label: "Seats", value: car.seats },
+  { label: "Transmission", value: car.transmission },
+];
+
 /** Laravel validation errors look like { field: ["message", ...] }; keep the first message of each field. */
 export const firstErrors = (errors) =>
   Object.fromEntries(Object.entries(errors || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
