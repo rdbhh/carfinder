@@ -20,10 +20,10 @@ return [
 
     'allowed_origins' => array_values(array_filter(array_map(
         'trim',
-        explode(',', env('FRONTEND_URL', 'http://localhost:5173,http://127.0.0.1:5173'))
+        explode(',', env('FRONTEND_URL', 'http://localhost:5174,http://127.0.0.1:5174'))
     ))),
 
-    // Any local dev port (Vite moves to 5174, 5175... when 5173 is taken)
+    // Any local dev port (Vite moves to 5175, 5176... when 5174 is taken)
     'allowed_origins_patterns' => ['#^http://(localhost|127\.0\.0\.1):\d+$#'],
 
     'allowed_headers' => ['*'],

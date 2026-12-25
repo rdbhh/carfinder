@@ -36,7 +36,9 @@ class StoreCarModelRequest extends FormRequest
                 'max:100000000',
                 $this->filled('price_min') ? 'gte:price_min' : null,
             ]),
-            'image' => 'nullable|string|max:500',
+            // Admins only: a seller could point this at another car's uploaded picture,
+            // which would then be deleted together with the seller's car
+            'image' => $this->user()->isAdmin() ? 'nullable|string|max:500' : 'prohibited',
             'image_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         ];
     }

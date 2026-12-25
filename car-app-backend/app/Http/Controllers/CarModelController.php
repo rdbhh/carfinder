@@ -18,7 +18,7 @@ class CarModelController extends Controller
     public function index(Request $request)
     {
         try {
-            $query = CarModel::with('brand')
+            $query = CarModel::with('brand', 'seller')
                 ->filter($request->only(['q', 'brand_id', 'fuel', 'body_type']))
                 ->sortBy($request->query('sort'));
 
@@ -57,7 +57,7 @@ class CarModelController extends Controller
     public function show($id)
     {
         try {
-            $model = CarModel::with('brand')->find($id);
+            $model = CarModel::with('brand', 'seller')->find($id);
 
             if (!$model) {
                 return $this->errorResponse('Model not found', 404);
@@ -70,7 +70,17 @@ class CarModelController extends Controller
     }
 
     /**
-     * Create a car (admin). Send a picture as "image_file", or a path/URL as "image".
+     * The logged-in seller's own cars, newest first.
+     */
+    public function mine(Request $request)
+    {
+        $cars = $request->user()->cars()->with('brand')->sortBy('newest')->get();
+
+        return $this->successResponse($cars, 'Models retrieved successfully');
+    }
+
+    /**
+     * Create a car. A seller's car belongs to them and is on the site right away. Send a picture as "image_file", or a path/URL as "image".
      */
     public function store(StoreCarModelRequest $request)
     {
@@ -80,13 +90,16 @@ class CarModelController extends Controller
             $data['image'] = '/storage/' . $request->file('image_file')->store('cars', 'public');
         }
 
-        $model = CarModel::create($data);
+        $model = new CarModel($data);
+        // cars added by an admin are catalogue cars, without a seller
+        $model->user_id = $request->user()->isAdmin() ? null : $request->user()->id;
+        $model->save();
 
         return $this->successResponse($model->load('brand'), 'Model created successfully', 201);
     }
 
     /**
-     * Update a car (admin).
+     * Update a car (its seller, or an admin).
      */
     public function update(UpdateCarModelRequest $request, $id)
     {
@@ -94,6 +107,10 @@ class CarModelController extends Controller
 
         if (!$model) {
             return $this->errorResponse('Model not found', 404);
+        }
+
+        if (!$model->canBeManagedBy($request->user())) {
+            return $this->errorResponse('You can only edit your own cars', 403);
         }
 
         $data = $request->safe()->except('image_file');
@@ -109,14 +126,18 @@ class CarModelController extends Controller
     }
 
     /**
-     * Delete a car (admin), and its uploaded picture if it has one.
+     * Delete a car (its seller, or an admin), and its uploaded picture if it has one.
      */
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
         $model = CarModel::find($id);
 
         if (!$model) {
             return $this->errorResponse('Model not found', 404);
+        }
+
+        if (!$model->canBeManagedBy($request->user())) {
+            return $this->errorResponse('You can only delete your own cars', 403);
         }
 
         MediaUrl::deleteUploaded($model->getRawOriginal('image'));

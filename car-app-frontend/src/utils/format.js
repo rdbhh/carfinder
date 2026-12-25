@@ -13,6 +13,10 @@ export const formatRange = (min, max) => {
   return a || b || "Price on request";
 };
 
+/** Laravel validation errors look like { field: ["message", ...] }; keep the first message of each field. */
+export const firstErrors = (errors) =>
+  Object.fromEntries(Object.entries(errors || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+
 /** Brand logos are stored either as a file name ("bmw.png") or as a full URL */
 export const logoUrl = (logo) => {
   if (!logo) return null;

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CarModelController;
 use Illuminate\Support\Facades\Route;
@@ -14,19 +15,32 @@ Route::get('/brands/{id}/models', [CarModelController::class, 'byBrand']);
 Route::get('/models', [CarModelController::class, 'index']);
 Route::get('/models/{id}', [CarModelController::class, 'show']);
 
-// ---------- Admin routes (need the X-Admin-Key header) ----------
-Route::prefix('admin')->middleware(['admin', 'throttle:60,1'])->group(function () {
-    // Used by the admin login screen to check the key
-    Route::get('/check', fn () => response()->json([
-        'success' => true,
-        'message' => 'Admin key is valid',
-        'data' => null,
-    ]));
+// ---------- Accounts ----------
+Route::prefix('auth')->group(function () {
+    // strict limit (see AppServiceProvider), because these can be used to guess passwords
+    Route::middleware('throttle:auth')->group(function () {
+        Route::post('/register', [AuthController::class, 'register']);
+        Route::post('/login', [AuthController::class, 'login']);
+        Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+        Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+    });
 
-    Route::post('/brands', [BrandController::class, 'store']);
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('/me', [AuthController::class, 'me']);
+        Route::post('/logout', [AuthController::class, 'logout']);
+    });
+});
 
+// ---------- Sellers (their own cars) and admins (every car) ----------
+Route::middleware(['auth:sanctum', 'role:seller,admin', 'throttle:60,1'])->group(function () {
+    Route::get('/my/models', [CarModelController::class, 'mine']);
     Route::post('/models', [CarModelController::class, 'store']);
     // File uploads can't be sent with PUT, so the frontend sends POST + _method=PUT
     Route::put('/models/{id}', [CarModelController::class, 'update']);
     Route::delete('/models/{id}', [CarModelController::class, 'destroy']);
+});
+
+// ---------- Admins only ----------
+Route::middleware(['auth:sanctum', 'role:admin', 'throttle:60,1'])->group(function () {
+    Route::post('/brands', [BrandController::class, 'store']);
 });

@@ -2,7 +2,12 @@
 
 namespace App\Providers;
 
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,6 +24,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        RateLimiter::for('auth', fn (Request $request) => [
+            Limit::perMinute(20)->by('ip:' . $request->ip()),
+            Limit::perMinute(5)->by('account:' . $request->path() . $request->ip()
+                . (is_string($request->input('email')) ? Str::lower($request->input('email')) : '')),
+        ]);
+
+        // The reset page is in the React app, not in Laravel
+        ResetPassword::createUrlUsing(fn ($user, string $token) => config('app.frontend_url')
+            . '/reset-password?' . http_build_query(['token' => $token, 'email' => $user->email]));
     }
 }

@@ -22,13 +22,19 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 - Favorites saved in the browser, with a live counter in the navbar
 - Loading skeletons, empty states, error messages with a retry button, responsive layout
 
+**Accounts**
+- Sign up as a visitor or a seller, log in, log out, and reset a forgotten password by email
+
+**For sellers**
+- "My cars" page (`/my-cars`) to add, edit and delete their own cars. A new car is on the site right away, with the seller's name on it
+
 **For the admin**
-- Protected admin page (`/admin`) to add, edit and delete cars, and to add brands
+- Protected admin page (`/admin`) to add, edit and delete any car, and to add brands
 - Picture upload with preview; server-side validation errors shown next to each field
 
 **Backend**
 - REST API with consistent `{ success, message, data }` responses
-- Form Request validation, an admin-key middleware, rate limiting, and CORS configured in one place
+- Form Request validation, token login (Laravel Sanctum) with visitor, seller and admin roles, rate limiting, and CORS configured in one place
 - Idempotent seeders (8 brands, 32 cars) that can be re-run safely
 
 ## Project structure
@@ -36,18 +42,18 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 ```
 cars/
 ├── car-app-backend/      Laravel API
-│   ├── app/Http/Controllers   BrandController, CarModelController
+│   ├── app/Http/Controllers   AuthController, BrandController, CarModelController
 │   ├── app/Http/Requests      validation rules
-│   ├── app/Http/Middleware    AdminKey (protects /api/admin/*)
-│   ├── app/Models             Brand, CarModel (filters + sorting scopes)
-│   ├── config/                carfinder.php (admin key), cors.php
+│   ├── app/Http/Middleware    RequireRole (seller and admin routes)
+│   ├── app/Models             User (roles), Brand, CarModel (filters + sorting scopes)
+│   ├── config/                cors.php, database.php, mail.php, ...
 │   ├── database/              migrations and seeders
 │   └── routes/api.php
 └── car-app-frontend/     React app (Vite)
     └── src/
-        ├── pages/         Home, Cars, Brand, Model, Favorites, Admin
+        ├── pages/         Home, Cars, Brand, Model, Favorites, Login, Register, MyCars, Admin, ...
         ├── components/    Navbar, ModelCard, BrandCard, FilterBar, CarImage, ...
-        ├── context/       favorites (shared state + localStorage)
+        ├── context/       auth (who is logged in), favorites (localStorage)
         ├── hooks/         useAsync (data loading)
         └── services/api.js
 ```
@@ -65,7 +71,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Create an empty MySQL database called `carfinder`, then check the `DB_*` lines in `.env` (user, password, **port**). Set a value for `ADMIN_KEY` too. Then:
+Create an empty MySQL database called `carfinder`, then check the `DB_*` lines in `.env` (user, password, **port**). Then:
 
 ```bash
 php artisan migrate --seed
@@ -85,7 +91,15 @@ The frontend calls `http://127.0.0.1:8001/api` by default. To use another API, c
 
 ### 3. Admin page
 
-Open `http://localhost:5174/admin` and sign in with the `ADMIN_KEY` from the backend `.env`.
+Sign up on the site, then give that account the admin role from the backend folder:
+
+```bash
+php artisan user:make-admin you@example.com
+```
+
+Log out and in again, then open `http://localhost:5174/admin`. Nobody can become admin through the site itself.
+
+Password reset emails are written to `car-app-backend/storage/logs/laravel.log` until you set up a mail service (`MAIL_*` in `.env`).
 
 ## Pictures
 
@@ -104,23 +118,25 @@ Base URL: `http://127.0.0.1:8001/api`. Full details in [API_DOCUMENTATION.md](AP
 | GET | `/brands/{id}/models` | Cars of a brand |
 | GET | `/models` | All cars. Filters: `q`, `brand_id`, `fuel`, `body_type`, `sort`, `limit` |
 | GET | `/models/{id}` | One car, with its brand |
-| GET | `/admin/check` | Check the admin key |
-| POST | `/admin/brands` | Create a brand |
-| POST | `/admin/models` | Create a car (multipart, optional picture) |
-| PUT | `/admin/models/{id}` | Update a car |
-| DELETE | `/admin/models/{id}` | Delete a car |
+| POST | `/auth/register`, `/auth/login` | Create an account, log in. Both return a token |
+| GET, POST | `/auth/me`, `/auth/logout` | Who is logged in, log out |
+| POST | `/auth/forgot-password`, `/auth/reset-password` | Reset a password by email |
+| GET | `/my/models` | The logged-in seller's cars |
+| POST | `/models` | Create a car (seller or admin; multipart, optional picture) |
+| PUT, DELETE | `/models/{id}` | Update or delete a car (its seller, or an admin) |
+| POST | `/brands` | Create a brand (admin) |
 
-Admin endpoints need the header `X-Admin-Key: <your key>`.
+Endpoints that need an account expect the header `Authorization: Bearer <token>`.
 
 ## Deploying
 
-1. **Backend** on any PHP host. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, the `DB_*` values, a strong `ADMIN_KEY`, and `FRONTEND_URL` (the address of the deployed React app). Run `php artisan migrate --seed` and `php artisan storage:link`. Some hosts wipe uploaded files on every deploy, so use persistent storage there if you rely on uploads.
+1. **Backend** on any PHP host. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, the `DB_*` values, `FRONTEND_URL` (the address of the deployed React app), and `MAIL_*` for a real mail service, so password reset emails arrive. Run `php artisan migrate --seed` and `php artisan storage:link`. Some hosts wipe uploaded files on every deploy, so use persistent storage there if you rely on uploads.
 2. **Frontend** on Netlify or Vercel. Set `VITE_API_URL` to the deployed API (ending in `/api`), build with `npm run build`, and publish `dist/`. The `public/_redirects` file (Netlify) and `vercel.json` make direct links like `/cars` work.
 
 ## What I would add next
 
-- Real user accounts (Laravel Sanctum) in place of the shared admin key
-- Pagination and automated tests (PHPUnit for the API, Vitest for the UI)
+- Email verification for new accounts
+- Pagination, and automated tests for the UI (the API has PHPUnit tests: `php artisan test`)
 - Image resizing for uploads, and a compare-two-cars view
 
 ## Notes

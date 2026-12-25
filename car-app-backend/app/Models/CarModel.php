@@ -30,6 +30,7 @@ class CarModel extends Model
     ];
 
     protected $casts = [
+        'user_id' => 'integer',
         'year' => 'integer',
         'horsepower' => 'integer',
         'seats' => 'integer',
@@ -40,6 +41,17 @@ class CarModel extends Model
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
+    }
+
+    /** The seller who posted it (null for catalogue cars). Only public fields: never the email. */
+    public function seller(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'user_id')->select('id', 'name');
+    }
+
+    public function canBeManagedBy(User $user): bool
+    {
+        return $user->isAdmin() || $this->user_id === $user->id;
     }
 
     /** Uploaded images ("/storage/...") are returned as full URLs. */

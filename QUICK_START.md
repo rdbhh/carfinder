@@ -8,7 +8,7 @@ Two terminals, one for each half of the app. MySQL must be running first (XAMPP:
 # backend
 cd car-app-backend
 composer install
-cp .env.example .env          # then set DB_* (user, password, port) and ADMIN_KEY
+cp .env.example .env          # then set DB_* (user, password, port)
 php artisan key:generate
 php artisan migrate --seed
 php artisan storage:link
@@ -32,7 +32,17 @@ cd car-app-frontend
 npm run dev                   # http://localhost:5174
 ```
 
-Admin page: http://localhost:5174/admin (sign in with `ADMIN_KEY`).
+## Become the admin
+
+Sign up on the site, then give that account the admin role from the backend folder:
+
+```bash
+php artisan user:make-admin you@example.com
+```
+
+Log out and in again, and the Admin link appears in the menu.
+
+Password reset emails aren't really sent on your computer: the link is written to `car-app-backend/storage/logs/laravel.log`.
 
 ## Common problems
 

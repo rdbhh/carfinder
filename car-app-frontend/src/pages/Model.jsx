@@ -139,6 +139,7 @@ function Model() {
           )}
           <h1>{model.name}</h1>
           {model.year && <p className="detail-year">{model.year} model</p>}
+          {model.seller && <p className="detail-seller">Listed by {model.seller.name}</p>}
 
           <div className="price-panel">
             <span className="price-panel-label">Price range</span>

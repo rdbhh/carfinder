@@ -14,10 +14,11 @@ Every response is JSON in one of these shapes.
 | Status | Meaning |
 |---|---|
 | 200 / 201 | OK / created |
-| 401 | Missing or wrong `X-Admin-Key` |
+| 401 | Not logged in, or the token has expired |
+| 403 | Logged in, but this account isn't allowed to do that |
 | 404 | Brand or model not found |
 | 422 | Validation failed (see `errors`) |
-| 429 | Too many requests (admin routes: 60 per minute) |
+| 429 | Too many requests (login and sign up: 5 per minute per email; changing cars: 60 per minute) |
 
 ---
 
@@ -68,22 +69,36 @@ One car, with its brand:
   "price_min": 65000,
   "price_max": 95000,
   "image": "/cars/bmw-x5.jpg",
-  "brand": { "id": 1, "name": "BMW", "logo": "bmw.png" }
+  "brand": { "id": 1, "name": "BMW", "logo": "bmw.png" },
+  "user_id": null,
+  "seller": null
 }
 ```
 
-`image` is a path inside the React app's `public/` folder (like `/cars/bmw-x5.jpg`), or a full URL for pictures uploaded through the admin page.
+`image` is a path inside the React app's `public/` folder (like `/cars/bmw-x5.jpg`), or a full URL for pictures uploaded by a seller or admin. `seller` is `{ "id", "name" }` for a car posted by a seller, and `null` for catalogue cars.
 
 ---
 
-## Admin endpoints
+## Account endpoints
 
-Send the header `X-Admin-Key: <ADMIN_KEY from the backend .env>` with every request.
+Logging in returns a token. Send it as `Authorization: Bearer <token>`; it works for 30 days, or until you log out or reset the password. Every account has a role: `visitor`, `seller` or `admin`.
 
-### `GET /admin/check`
-Returns `200` when the key is valid, `401` otherwise. Used by the admin login screen.
+| Endpoint | Fields | Answer |
+|---|---|---|
+| `POST /auth/register` | `name`, `email`, `password` (8 to 72 characters), `password_confirmation`, `role` (`visitor` or `seller`) | `{ token, user }` |
+| `POST /auth/login` | `email`, `password` | `{ token, user }` |
+| `GET /auth/me` | needs a token | the user |
+| `POST /auth/logout` | needs a token | ends this session |
+| `POST /auth/forgot-password` | `email` | always `200`, so it doesn't show who has an account |
+| `POST /auth/reset-password` | `token` and `email` from the emailed link, `password`, `password_confirmation` | logs the account out everywhere |
 
-### `POST /admin/brands`
+There is no way to become admin through the API. Run `php artisan user:make-admin <email>` on the server.
+
+---
+
+## Admin only
+
+### `POST /brands`
 `multipart/form-data` or JSON.
 
 | Field | Rules |
@@ -92,8 +107,17 @@ Returns `200` when the key is valid, `401` otherwise. Used by the admin login sc
 | `logo_file` | optional image (jpg, png, webp, svg), max 2 MB |
 | `logo` | optional text (a file name such as `bmw.png`) |
 
-### `POST /admin/models`
-Create a car. Use `multipart/form-data` to include a picture.
+---
+
+## Sellers and admins
+
+A seller can only change their own cars (`403` otherwise). An admin can change every car.
+
+### `GET /my/models`
+The logged-in account's own cars, newest first.
+
+### `POST /models`
+Create a car. It is on the site right away. A seller's car belongs to that seller; a car added by an admin has no seller. Use `multipart/form-data` to include a picture.
 
 | Field | Rules |
 |---|---|
@@ -108,12 +132,12 @@ Create a car. Use `multipart/form-data` to include a picture.
 | `price_min`, `price_max` | whole numbers ≥ 0, and `price_max` ≥ `price_min` |
 | `description` | max 2000 characters |
 | `image_file` | optional picture (jpg, png, webp), max 4 MB |
-| `image` | optional text path or URL (used when no file is uploaded) |
+| `image` | optional text path or URL, admins only (used when no file is uploaded) |
 
-### `PUT /admin/models/{id}`
+### `PUT /models/{id}`
 Update a car. Same fields as above; `brand_id` and `name` are only checked when sent. Browsers can't send a file with `PUT`, so the frontend sends `POST` with an extra field `_method=PUT`. Uploading a new picture deletes the previous uploaded one.
 
-### `DELETE /admin/models/{id}`
+### `DELETE /models/{id}`
 Delete a car (and its uploaded picture, if any).
 
 ---
@@ -123,7 +147,7 @@ Delete a car (and its uploaded picture, if any).
 ```bash
 curl "http://127.0.0.1:8001/api/models?fuel=Electric&sort=price_asc"
 
-curl -X POST http://127.0.0.1:8001/api/admin/models \
-  -H "X-Admin-Key: your-key" -H "Accept: application/json" \
+curl -X POST http://127.0.0.1:8001/api/models \
+  -H "Authorization: Bearer your-token" -H "Accept: application/json" \
   -F brand_id=1 -F name="iX" -F year=2024 -F fuel=Electric -F price_min=85000 -F price_max=110000
 ```

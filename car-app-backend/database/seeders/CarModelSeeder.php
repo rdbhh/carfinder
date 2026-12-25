@@ -81,7 +81,8 @@ class CarModelSeeder extends Seeder
 
             foreach ($cars as [$name, $year, $fuel, $bodyType, $hp, $seats, $gearbox, $min, $max, $description]) {
                 CarModel::updateOrCreate(
-                    ['brand_id' => $brand->id, 'name' => $name],
+                    // user_id null: never touch a seller's car that has the same name
+                    ['brand_id' => $brand->id, 'name' => $name, 'user_id' => null],
                     [
                         'year' => $year,
                         'fuel' => $fuel,

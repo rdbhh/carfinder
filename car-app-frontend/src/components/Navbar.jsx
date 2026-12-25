@@ -1,9 +1,11 @@
 import { Link, NavLink } from "react-router-dom";
 import { Heart } from "lucide-react";
+import { useAuth } from "../context/auth";
 import { useFavorites } from "../context/favorites";
 
 function Navbar() {
   const { count } = useFavorites();
+  const { user, loading, logout } = useAuth();
 
   return (
     <header className="navbar">
@@ -21,7 +23,14 @@ function Navbar() {
             Favorites
             {count > 0 && <span className="nav-badge">{count}</span>}
           </NavLink>
-          <NavLink to="/admin" className="nav-link nav-link-admin">Admin</NavLink>
+          {user?.role === "seller" && <NavLink to="/my-cars" className="nav-link">My cars</NavLink>}
+          {user?.role === "admin" && <NavLink to="/admin" className="nav-link">Admin</NavLink>}
+          {user && (
+            <button type="button" className="nav-link nav-link-account" onClick={logout} title={`Logged in as ${user.name}`}>
+              Log out
+            </button>
+          )}
+          {!user && !loading && <NavLink to="/login" className="nav-link nav-link-account">Log in</NavLink>}
         </nav>
       </div>
     </header>

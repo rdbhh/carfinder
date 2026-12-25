@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Address of the React app, used in emails (the first one when FRONTEND_URL lists several)
+    'frontend_url' => rtrim(trim(explode(',', env('FRONTEND_URL') ?: 'http://localhost:5174')[0]), '/'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

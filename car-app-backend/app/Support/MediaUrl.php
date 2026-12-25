@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Storage;
 /**
  * Helpers for image paths stored in the database.
  *
- *  - "/storage/cars/x.jpg"  -> file uploaded through the admin page
+ *  - "/storage/cars/x.jpg"  -> file uploaded by a seller or admin
  *  - "/cars/x.jpg"          -> file inside the React app's public folder
  *  - "https://..."          -> external image
  *  - "bmw.png"              -> brand logo file name (resolved by the frontend)
