@@ -106,6 +106,19 @@ Logging in returns a token. Send it as `Authorization: Bearer <token>`; it works
 
 There is no way to become admin through the API. Run `php artisan user:make-admin <email>` on the server.
 
+## Favorites (any account, needs a token)
+
+Every answer has the account's full list of car ids in `data`, oldest first, for example `[3, 8, 12]`. Load the cars with `GET /models?ids=3,8,12`.
+
+| Endpoint | Send | What it does |
+|---|---|---|
+| `GET /favorites` | | the list |
+| `POST /favorites` | `ids`: up to 1000 car ids | adds them; cars already saved or that no longer exist are skipped |
+| `DELETE /favorites/{id}` | | removes one car |
+| `DELETE /favorites` | | clears the list |
+
+Limit: 120 requests per minute. The site keeps favorites in the browser while logged out, and moves them into the account at login.
+
 ---
 
 ## Admin only

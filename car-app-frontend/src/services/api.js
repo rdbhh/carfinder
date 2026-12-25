@@ -115,6 +115,16 @@ export const forgotPassword = (values) => request("/auth/forgot-password", { met
 
 export const resetPassword = (values) => request("/auth/reset-password", { method: "POST", body: values });
 
+/* ---------- Favorites of the logged-in account (each returns the full list of car ids) ---------- */
+
+export const getFavorites = () => request("/favorites");
+
+export const addFavorites = (ids) => request("/favorites", { method: "POST", body: { ids } });
+
+export const removeFavorite = (id) => request(`/favorites/${id}`, { method: "DELETE" });
+
+export const clearFavorites = () => request("/favorites", { method: "DELETE" });
+
 /* ---------- Sellers (their own cars) and admins (every car) ---------- */
 
 export const getMyModels = () => request("/my/models");

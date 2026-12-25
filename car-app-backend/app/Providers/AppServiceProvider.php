@@ -33,6 +33,9 @@ class AppServiceProvider extends ServiceProvider
         // Anyone can send these, so keep spam down
         RateLimiter::for('car-requests', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
 
+        // Roomy, because every tap on a heart is a request
+        RateLimiter::for('favorites', fn (Request $request) => Limit::perMinute(120)->by($request->user()->id));
+
         // The reset page is in the React app, not in Laravel
         ResetPassword::createUrlUsing(fn ($user, string $token) => config('app.frontend_url')
             . '/reset-password?' . http_build_query(['token' => $token, 'email' => $user->email]));

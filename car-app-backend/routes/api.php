@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CarModelController;
 use App\Http\Controllers\CarRequestController;
+use App\Http\Controllers\FavoriteController;
 use Illuminate\Support\Facades\Route;
 
 // CORS is handled globally by Laravel using config/cors.php
@@ -31,6 +32,14 @@ Route::prefix('auth')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/logout', [AuthController::class, 'logout']);
     });
+});
+
+// ---------- Every account: its favorite cars ----------
+Route::middleware(['auth:sanctum', 'throttle:favorites'])->prefix('favorites')->group(function () {
+    Route::get('/', [FavoriteController::class, 'index']);
+    Route::post('/', [FavoriteController::class, 'store']);
+    Route::delete('/', [FavoriteController::class, 'clear']);
+    Route::delete('/{id}', [FavoriteController::class, 'destroy']);
 });
 
 // ---------- Sellers (their own cars) and admins (every car) ----------

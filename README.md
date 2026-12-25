@@ -19,7 +19,7 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 - Filter by brand, fuel type and body type, and sort by price or year. Filters live in the URL, so a filtered page can be shared
 - Car detail page: picture, specifications, price range, description, more cars from the same brand
 - Monthly payment estimator (down payment, term and interest rate)
-- Favorites saved in the browser, with a live counter in the navbar
+- Favorites with a live counter in the navbar: saved in the browser, or in your account when you log in, so you see them on any device
 - Compare page: up to three cars side by side by spec and price
 - Ask a question about a car or request a test drive, from the car's page
 - Loading skeletons, empty states, error messages with a retry button, responsive layout
@@ -57,7 +57,7 @@ cars/
     └── src/
         ├── pages/         Home, Cars, Brand, Model, Favorites, Compare, Login, Register, MyCars, Admin, ...
         ├── components/    Navbar, ModelCard, BrandCard, FilterBar, CarImage, ...
-        ├── context/       auth (who is logged in), favorites and compare (localStorage)
+        ├── context/       auth (who is logged in), favorites (account or localStorage), compare (localStorage)
         ├── hooks/         useAsync (data loading)
         └── services/api.js
 ```
@@ -126,6 +126,8 @@ Base URL: `http://127.0.0.1:8001/api`. Full details in [API_DOCUMENTATION.md](AP
 | POST | `/auth/register`, `/auth/login` | Create an account, log in. Both return a token |
 | GET, POST | `/auth/me`, `/auth/logout` | Who is logged in, log out |
 | POST | `/auth/forgot-password`, `/auth/reset-password` | Reset a password by email |
+| GET, POST, DELETE | `/favorites` | The account's favorite cars: list, add, clear |
+| DELETE | `/favorites/{id}` | Remove one car from the account's favorites |
 | GET | `/my/models` | The logged-in seller's cars |
 | GET | `/requests` | Requests about the seller's cars, or all of them for an admin |
 | POST | `/models` | Create a car (seller or admin; multipart, optional picture) |
