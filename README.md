@@ -35,7 +35,7 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 **Backend**
 - REST API with consistent `{ success, message, data }` responses
 - Form Request validation, token login (Laravel Sanctum) with visitor, seller and admin roles, rate limiting, and CORS configured in one place
-- Idempotent seeders (8 brands, 32 cars) that can be re-run safely
+- Idempotent seeders (56 brands, 32 cars) that can be re-run safely
 
 ## Project structure
 

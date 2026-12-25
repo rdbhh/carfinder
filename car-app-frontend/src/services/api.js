@@ -95,7 +95,7 @@ export const getModelsByBrand = (brandId) => request(`/brands/${brandId}/models`
 
 export const getModelById = (id) => request(`/models/${id}`);
 
-/** params: { q, brand_id, fuel, body_type, sort, limit } */
+/** params: { ids, q, brand_id, fuel, body_type, sort, limit } */
 export const getModels = (params) => request("/models", { params });
 
 /* ---------- Accounts ---------- */

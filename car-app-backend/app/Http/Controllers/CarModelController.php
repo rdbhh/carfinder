@@ -13,13 +13,13 @@ class CarModelController extends Controller
 {
     /**
      * List cars with optional filters:
-     * ?q=  ?brand_id=  ?fuel=  ?body_type=  ?sort=price_asc|price_desc|year_desc|name|newest  ?limit=
+     * ?ids=1,2,3  ?q=  ?brand_id=  ?fuel=  ?body_type=  ?sort=price_asc|price_desc|year_desc|name|newest  ?limit=
      */
     public function index(Request $request)
     {
         try {
             $query = CarModel::with('brand', 'seller')
-                ->filter($request->only(['q', 'brand_id', 'fuel', 'body_type']))
+                ->filter($request->only(['ids', 'q', 'brand_id', 'fuel', 'body_type']))
                 ->sortBy($request->query('sort'));
 
             if ($limit = (int) $request->query('limit')) {

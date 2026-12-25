@@ -65,11 +65,12 @@ class CarModel extends Model
     /**
      * Apply the optional filters used by GET /api/models.
      *
-     * @param  array{q?:string, brand_id?:int|string, fuel?:string, body_type?:string}  $filters
+     * @param  array{ids?:string, q?:string, brand_id?:int|string, fuel?:string, body_type?:string}  $filters
      */
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         return $query
+            ->when($filters['ids'] ?? null, fn (Builder $q, string $ids) => $q->whereIn('id', array_map('intval', explode(',', $ids))))
             ->when($filters['q'] ?? null, function (Builder $q, string $term) {
                 $q->where(function (Builder $w) use ($term) {
                     $w->where('name', 'like', "%{$term}%")

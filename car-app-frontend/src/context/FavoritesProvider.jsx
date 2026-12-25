@@ -6,13 +6,14 @@ const STORAGE_KEY = "favorites";
 const readStored = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(saved) ? saved : [];
+    // older versions saved a full copy of each car: keep only its id
+    return Array.isArray(saved) ? saved.map((f) => f?.id ?? f).filter(Number.isInteger) : [];
   } catch {
     return [];
   }
 };
 
-/** Keeps the favourite cars in one place so every page (and the navbar badge) stays in sync. */
+/** Keeps the ids of the favourite cars in one place so every page (and the navbar badge) stays in sync. */
 export default function FavoritesProvider({ children }) {
   // Lazy initial state: reads localStorage once, before the first render
   const [favorites, setFavorites] = useState(readStored);
@@ -27,11 +28,15 @@ export default function FavoritesProvider({ children }) {
 
   const toggleFavorite = useCallback((model) => {
     setFavorites((prev) =>
-      prev.some((f) => f.id === model.id)
-        ? prev.filter((f) => f.id !== model.id)
-        : [...prev, model]
+      prev.includes(model.id) ? prev.filter((id) => id !== model.id) : [...prev, model.id]
     );
   }, []);
+
+  /** Forget cars that no longer exist. */
+  const removeFavorites = useCallback(
+    (ids) => setFavorites((prev) => prev.filter((id) => !ids.includes(id))),
+    []
+  );
 
   const clearFavorites = useCallback(() => setFavorites([]), []);
 
@@ -39,11 +44,12 @@ export default function FavoritesProvider({ children }) {
     () => ({
       favorites,
       count: favorites.length,
-      isFavorite: (id) => favorites.some((f) => f.id === id),
+      isFavorite: (id) => favorites.includes(id),
       toggleFavorite,
+      removeFavorites,
       clearFavorites,
     }),
-    [favorites, toggleFavorite, clearFavorites]
+    [favorites, toggleFavorite, removeFavorites, clearFavorites]
   );
 
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;

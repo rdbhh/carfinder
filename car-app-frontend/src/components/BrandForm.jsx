@@ -52,11 +52,11 @@ function BrandForm({ onSaved, onClose }) {
         </div>
 
         <div className="form-span">
-          <Field label="Logo (optional)" error={errors.logo_file}>
+          <Field label="Logo (JPG, PNG or WebP, max 2 MB, optional)" error={errors.logo_file}>
             <input
               className="input"
               type="file"
-              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              accept="image/png,image/jpeg,image/webp"
               onChange={(e) => setFile(e.target.files?.[0] || null)}
             />
           </Field>

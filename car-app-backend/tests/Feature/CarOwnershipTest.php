@@ -133,6 +133,42 @@ class CarOwnershipTest extends TestCase
         $this->deleteJson("/api/models/{$theirs->id}")->assertOk();
     }
 
+    public function test_brand_logos_can_be_png_but_not_svg(): void
+    {
+        Storage::fake('public');
+        $this->actAs(User::ADMIN);
+
+        $svg = UploadedFile::fake()->createWithContent('logo.svg', '<svg xmlns="http://www.w3.org/2000/svg"><script>1</script></svg>');
+        $this->post('/api/brands', ['name' => 'Fiat', 'logo_file' => $svg])->assertStatus(422);
+
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        $this->post('/api/brands', ['name' => 'Fiat', 'logo_file' => UploadedFile::fake()->createWithContent('logo.png', $png)])
+            ->assertCreated();
+    }
+
+    public function test_cars_can_be_loaded_by_id_and_deleted_ones_are_left_out(): void
+    {
+        $first = $this->carOf(null);
+        $this->carOf(null);
+        $third = $this->carOf(null);
+        $first->delete();
+
+        $this->getJson("/api/models?ids={$first->id},{$third->id}")
+            ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $third->id);
+    }
+
+    public function test_seeding_brands_again_adds_no_duplicates_and_keeps_logos(): void
+    {
+        $this->seed(BrandSeeder::class);
+        $count = Brand::count();
+        Brand::where('name', 'Volkswagen')->update(['logo' => 'vw.png']);
+
+        $this->seed(BrandSeeder::class);
+
+        $this->assertSame($count, Brand::count());
+        $this->assertSame('vw.png', Brand::firstWhere('name', 'Volkswagen')->logo);
+    }
+
     public function test_seeding_again_leaves_sellers_cars_alone(): void
     {
         $car = $this->carOf(User::factory()->create()); // a "BMW X5", like one in the catalogue

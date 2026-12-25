@@ -1,6 +1,6 @@
 import { SearchX } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 import FilterBar from "../components/FilterBar";
 import ModelCard from "../components/ModelCard";
 import ErrorMessage from "../components/ErrorMessage";
@@ -20,7 +20,18 @@ function Cars() {
   // so we don't call the API on every key press.
   const [qInput, setQInput] = useState(values.q);
 
+  // This page always replaces the URL. Any other navigation (a menu link, the Back button)
+  // comes from outside, so the search box takes over what the new URL says.
+  const { key: locationKey } = useLocation();
+  const navigationType = useNavigationType();
+  const [seenKey, setSeenKey] = useState(locationKey);
+  if (locationKey !== seenKey) {
+    setSeenKey(locationKey);
+    if (navigationType !== "REPLACE") setQInput(values.q);
+  }
+
   useEffect(() => {
+    if (qInput === values.q) return;
     const timer = setTimeout(() => {
       setSearchParams(
         (prev) => {
@@ -33,7 +44,7 @@ function Cars() {
       );
     }, 300);
     return () => clearTimeout(timer);
-  }, [qInput, setSearchParams]);
+  }, [qInput, values.q, setSearchParams]);
 
   const handleChange = (key, value) => {
     if (key === "q") {
@@ -60,6 +71,10 @@ function Cars() {
   const modelsReq = useAsync(() => getModels(values), searchParams.toString());
 
   const models = modelsReq.data || [];
+  // only brands that have cars, plus the one that is selected now
+  const brands = (brandsReq.data || [])
+    .filter((b) => b.models_count > 0 || String(b.id) === values.brand_id)
+    .sort((a, b) => a.name.localeCompare(b.name));
   const hasFilters = FILTER_KEYS.some((k) => values[k]) || qInput;
 
   return (
@@ -72,7 +87,7 @@ function Cars() {
       <FilterBar
         values={{ ...values, q: qInput }}
         onChange={handleChange}
-        brands={brandsReq.data || []}
+        brands={brands}
       />
 
       {modelsReq.error ? (

@@ -26,7 +26,10 @@ function CarManager({ title, subtitle, loadCars, canAddBrands = false, emptyMess
   }, [toast]);
 
   const cars = useMemo(() => carsReq.data || [], [carsReq.data]);
-  const brands = brandsReq.data || [];
+  const brands = useMemo(
+    () => [...(brandsReq.data || [])].sort((a, b) => a.name.localeCompare(b.name)),
+    [brandsReq.data]
+  );
 
   const visible = useMemo(() => {
     const term = filter.trim().toLowerCase();

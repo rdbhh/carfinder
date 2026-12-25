@@ -16,7 +16,8 @@ class StoreBrandRequest extends FormRequest
         return [
             'name' => 'required|string|max:255|unique:brands,name',
             'logo' => 'nullable|string|max:255',
-            'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,webp,svg|max:2048',
+            // no SVG: those files can contain scripts
+            'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 
@@ -28,6 +29,7 @@ class StoreBrandRequest extends FormRequest
             'name.max' => 'Brand name cannot exceed 255 characters',
             'logo.max' => 'Logo path cannot exceed 255 characters',
             'logo_file.image' => 'The logo must be an image file',
+            'logo_file.mimes' => 'The logo must be a JPG, PNG or WebP file',
             'logo_file.max' => 'The logo cannot be larger than 2 MB',
         ];
     }

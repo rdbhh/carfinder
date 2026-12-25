@@ -42,6 +42,7 @@ All cars, each with its `brand`. Every parameter is optional.
 
 | Parameter | Example | Description |
 |---|---|---|
+| `ids` | `3,8,12` | Only these cars. Ones that no longer exist are left out |
 | `q` | `tesla` | Matches the car name or the brand name |
 | `brand_id` | `3` | Only cars of this brand |
 | `fuel` | `Electric` | `Gasoline`, `Diesel`, `Hybrid` or `Electric` |
@@ -104,7 +105,7 @@ There is no way to become admin through the API. Run `php artisan user:make-admi
 | Field | Rules |
 |---|---|
 | `name` | required, unique, max 255 |
-| `logo_file` | optional image (jpg, png, webp, svg), max 2 MB |
+| `logo_file` | optional image (jpg, png, webp), max 2 MB |
 | `logo` | optional text (a file name such as `bmw.png`) |
 
 ---

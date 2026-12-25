@@ -24,7 +24,8 @@ function Home() {
   const brandsReq = useAsync(() => getBrands(), "brands");
   const latestReq = useAsync(() => getModels({ sort: "newest", limit: 4 }), "latest");
 
-  const brands = brandsReq.data || [];
+  // brands without any cars are only there for sellers to choose from
+  const brands = (brandsReq.data || []).filter((b) => b.models_count > 0);
   const totalCars = brands.reduce((sum, b) => sum + (b.models_count || 0), 0);
 
   const handleSearch = (e) => {

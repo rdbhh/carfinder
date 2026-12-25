@@ -1,10 +1,23 @@
 import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
+import ErrorMessage from "../components/ErrorMessage";
 import ModelCard from "../components/ModelCard";
+import { CardSkeletons } from "../components/Skeleton";
 import { useFavorites } from "../context/favorites";
+import { useAsync } from "../hooks/useAsync";
+import { getModels } from "../services/api";
 
 function Favorites() {
-  const { favorites, clearFavorites } = useFavorites();
+  const { favorites, clearFavorites, removeFavorites } = useFavorites();
+
+  // Only ids are saved, so prices and pictures are always the current ones
+  const { data, error, reload } = useAsync(async () => {
+    if (favorites.length === 0) return [];
+    const cars = await getModels({ ids: favorites.join(",") });
+    removeFavorites(favorites.filter((id) => !cars.some((car) => car.id === id)));
+    return cars;
+  }, "favorites");
+  const cars = favorites.map((id) => data?.find((car) => car.id === id)).filter(Boolean);
 
   return (
     <div className="page-container">
@@ -29,9 +42,13 @@ function Favorites() {
           <p>Tap the heart on any car to save it here</p>
           <Link to="/cars" className="btn btn-primary">Browse cars</Link>
         </div>
+      ) : error ? (
+        <ErrorMessage message={error} onRetry={reload} />
+      ) : !data ? (
+        <CardSkeletons count={favorites.length} />
       ) : (
         <div className="grid">
-          {favorites.map((model) => (
+          {cars.map((model) => (
             <ModelCard key={model.id} model={model} />
           ))}
         </div>
