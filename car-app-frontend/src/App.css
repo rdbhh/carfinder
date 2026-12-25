@@ -1191,10 +1191,12 @@ input[type="file"].input {
 .role-choice input {
   accent-color: var(--accent);
 }
-.auth-card .field-note {
-  margin-top: -8px;
+.field-note {
   font-size: 0.8125rem;
   color: var(--muted);
+}
+.auth-card .field-note {
+  margin-top: -8px;
 }
 
 .header-actions {
@@ -1240,6 +1242,22 @@ input[type="file"].input {
 .toast-error {
   background: var(--danger-soft);
   color: var(--danger);
+}
+
+.view-switch {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.view-switch button {
+  min-height: 44px;
+  color: var(--muted);
+}
+.view-switch button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: inset 0 -2px var(--accent);
 }
 
 .table-toolbar {
@@ -1293,6 +1311,21 @@ input[type="file"].input {
   padding: 32px;
   text-align: center;
   color: var(--muted);
+}
+.request-table td {
+  vertical-align: top;
+}
+.admin-table.request-table td:nth-child(3) {
+  font: inherit;
+}
+.request-table td:first-child {
+  white-space: nowrap;
+}
+.request-message {
+  max-width: 48ch;
+  margin-top: 4px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .table-sub {
   font-size: 0.8125rem;

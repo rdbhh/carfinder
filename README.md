@@ -21,6 +21,7 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 - Monthly payment estimator (down payment, term and interest rate)
 - Favorites saved in the browser, with a live counter in the navbar
 - Compare page: up to three cars side by side by spec and price
+- Ask a question about a car or request a test drive, from the car's page
 - Loading skeletons, empty states, error messages with a retry button, responsive layout
 
 **Accounts**
@@ -28,9 +29,11 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 
 **For sellers**
 - "My cars" page (`/my-cars`) to add, edit and delete their own cars. A new car is on the site right away, with the seller's name on it
+- A list of the questions and test drive requests about their cars
 
 **For the admin**
 - Protected admin page (`/admin`) to add, edit and delete any car, and to add brands
+- Every question and test drive request, for all cars
 - Picture upload with preview; server-side validation errors shown next to each field
 
 **Backend**
@@ -43,10 +46,10 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 ```
 cars/
 ├── car-app-backend/      Laravel API
-│   ├── app/Http/Controllers   AuthController, BrandController, CarModelController
+│   ├── app/Http/Controllers   AuthController, BrandController, CarModelController, CarRequestController
 │   ├── app/Http/Requests      validation rules
 │   ├── app/Http/Middleware    RequireRole (seller and admin routes)
-│   ├── app/Models             User (roles), Brand, CarModel (filters + sorting scopes)
+│   ├── app/Models             User (roles), Brand, CarModel (filters + sorting scopes), CarRequest
 │   ├── config/                cors.php, database.php, mail.php, ...
 │   ├── database/              migrations and seeders
 │   └── routes/api.php
@@ -119,10 +122,12 @@ Base URL: `http://127.0.0.1:8001/api`. Full details in [API_DOCUMENTATION.md](AP
 | GET | `/brands/{id}/models` | Cars of a brand |
 | GET | `/models` | All cars. Filters: `q`, `brand_id`, `fuel`, `body_type`, `sort`, `limit` |
 | GET | `/models/{id}` | One car, with its brand |
+| POST | `/models/{id}/requests` | Ask a question or request a test drive |
 | POST | `/auth/register`, `/auth/login` | Create an account, log in. Both return a token |
 | GET, POST | `/auth/me`, `/auth/logout` | Who is logged in, log out |
 | POST | `/auth/forgot-password`, `/auth/reset-password` | Reset a password by email |
 | GET | `/my/models` | The logged-in seller's cars |
+| GET | `/requests` | Requests about the seller's cars, or all of them for an admin |
 | POST | `/models` | Create a car (seller or admin; multipart, optional picture) |
 | PUT, DELETE | `/models/{id}` | Update or delete a car (its seller, or an admin) |
 | POST | `/brands` | Create a brand (admin) |

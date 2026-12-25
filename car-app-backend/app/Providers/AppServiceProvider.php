@@ -30,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
                 . (is_string($request->input('email')) ? Str::lower($request->input('email')) : '')),
         ]);
 
+        // Anyone can send these, so keep spam down
+        RateLimiter::for('car-requests', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+
         // The reset page is in the React app, not in Laravel
         ResetPassword::createUrlUsing(fn ($user, string $token) => config('app.frontend_url')
             . '/reset-password?' . http_build_query(['token' => $token, 'email' => $user->email]));

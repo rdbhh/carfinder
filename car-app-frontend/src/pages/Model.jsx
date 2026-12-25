@@ -4,6 +4,8 @@ import BrandLogo from "../components/BrandLogo";
 import CarImage from "../components/CarImage";
 import ErrorMessage from "../components/ErrorMessage";
 import ModelCard from "../components/ModelCard";
+import RequestForm from "../components/RequestForm";
+import { useAuth } from "../context/auth";
 import { MAX_COMPARE, useCompare } from "../context/compare";
 import { useFavorites } from "../context/favorites";
 import { useAsync } from "../hooks/useAsync";
@@ -58,6 +60,9 @@ function Model() {
   const { id } = useParams();
   const { isFavorite, toggleFavorite } = useFavorites();
   const { isCompared, toggleCompare, isFull } = useCompare();
+  const { user } = useAuth();
+  const [formFor, setFormFor] = useState(null); // id of the car the request form is open for
+  const [sentFor, setSentFor] = useState(null); // id of the car a request was just sent for
 
   const { data: model, loading, error, reload } = useAsync(() => getModelById(id), id);
 
@@ -145,10 +150,22 @@ function Model() {
             )}
           </div>
 
+          {sentFor === model.id && (
+            <p className="form-banner form-banner-success" role="status">
+              Your request was sent. You'll get an answer by email or phone.
+            </p>
+          )}
+
           <div className="detail-actions">
+            {/* sellers don't need to contact themselves */}
+            {!(user && user.id === model.seller?.id) && (
+              <button type="button" className="btn btn-primary" onClick={() => setFormFor(model.id)}>
+                Contact or test drive
+              </button>
+            )}
             <button
               type="button"
-              className={`btn ${favorite ? "btn-danger-soft" : "btn-primary"}`}
+              className={`btn ${favorite ? "btn-danger-soft" : "btn-outline"}`}
               onClick={() => toggleFavorite({ ...model, brand })}
               aria-pressed={favorite}
             >
@@ -174,6 +191,17 @@ function Model() {
           </div>
         </div>
       </div>
+
+      {formFor === model.id && (
+        <RequestForm
+          car={model}
+          onSent={() => {
+            setFormFor(null);
+            setSentFor(model.id);
+          }}
+          onClose={() => setFormFor(null)}
+        />
+      )}
 
       {specs.length > 0 && (
         <section className="detail-section">

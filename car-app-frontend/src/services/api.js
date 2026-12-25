@@ -98,6 +98,9 @@ export const getModelById = (id) => request(`/models/${id}`);
 /** params: { ids, q, brand_id, fuel, body_type, sort, limit } */
 export const getModels = (params) => request("/models", { params });
 
+/** values: { type: "contact" | "test_drive", name, email, phone, preferred_date, message } */
+export const sendCarRequest = (carId, values) => request(`/models/${carId}/requests`, { method: "POST", body: values });
+
 /* ---------- Accounts ---------- */
 
 export const register = (values) => request("/auth/register", { method: "POST", body: values });
@@ -115,6 +118,9 @@ export const resetPassword = (values) => request("/auth/reset-password", { metho
 /* ---------- Sellers (their own cars) and admins (every car) ---------- */
 
 export const getMyModels = () => request("/my/models");
+
+/** A seller gets the requests about their own cars, an admin gets all of them. */
+export const getCarRequests = () => request("/requests");
 
 export const createModel = (formData) => request("/models", { method: "POST", body: formData });
 

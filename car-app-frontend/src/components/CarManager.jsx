@@ -1,16 +1,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { Plus } from "lucide-react";
 import { useAsync } from "../hooks/useAsync";
-import { deleteModel, getBrands } from "../services/api";
+import { deleteModel, getBrands, getCarRequests } from "../services/api";
 import { formatRange } from "../utils/format";
 import BrandForm from "./BrandForm";
 import CarForm from "./CarForm";
 import CarImage from "./CarImage";
+import RequestList from "./RequestList";
 
-/** Table of cars with add, edit and delete. Used by the admin (every car) and by sellers (their own). */
+/** Table of cars with add, edit and delete, and the requests about them. Used by the admin (every car) and by sellers (their own). */
 function CarManager({ title, subtitle, loadCars, canAddBrands = false, emptyMessage = "No cars found" }) {
   const carsReq = useAsync(loadCars, "cars");
   const brandsReq = useAsync(() => getBrands(), "brands");
+  const requestsReq = useAsync(getCarRequests, "requests");
+
+  const [tab, setTab] = useState("cars"); // "cars" | "requests"
 
   const [editing, setEditing] = useState(null); // null | "new" | a car
   const [addingBrand, setAddingBrand] = useState(false);
@@ -87,6 +91,14 @@ function CarManager({ title, subtitle, loadCars, canAddBrands = false, emptyMess
         {canAddBrands && <div className="stat-card"><span>{brands.length}</span>brands</div>}
       </div>
 
+      <div className="view-switch" role="group" aria-label="Show">
+        <button type="button" aria-pressed={tab === "cars"} onClick={() => setTab("cars")}>Cars</button>
+        <button type="button" aria-pressed={tab === "requests"} onClick={() => setTab("requests")}>
+          Requests{requestsReq.data && ` (${requestsReq.data.length})`}
+        </button>
+      </div>
+
+      {tab === "requests" ? <RequestList requests={requestsReq} /> : <>
       {carsReq.error && (
         <div className="error" role="alert">
           <p>{carsReq.error}</p>
@@ -170,6 +182,7 @@ function CarManager({ title, subtitle, loadCars, canAddBrands = false, emptyMess
           </tbody>
         </table>
       </div>
+      </>}
 
       {editing && (
         <CarForm

@@ -78,6 +78,17 @@ One car, with its brand:
 
 `image` is a path inside the React app's `public/` folder (like `/cars/bmw-x5.jpg`), or a full URL for pictures uploaded by a seller or admin. `seller` is `{ "id", "name" }` for a car posted by a seller, and `null` for catalogue cars.
 
+### `POST /models/{id}/requests`
+Ask a question about a car or request a test drive. The car's seller and the admin can both read it; a request about a catalogue car goes to the admin only. No account needed, at most 5 per minute.
+
+| Field | Rules |
+|---|---|
+| `type` | required, `contact` or `test_drive` |
+| `name`, `email` | required, max 255 |
+| `phone` | optional, max 30 |
+| `preferred_date` | optional, `YYYY-MM-DD`, not in the past; only kept for a test drive |
+| `message` | max 2000 characters, required when `type` is `contact` |
+
 ---
 
 ## Account endpoints
@@ -116,6 +127,9 @@ A seller can only change their own cars (`403` otherwise). An admin can change e
 
 ### `GET /my/models`
 The logged-in account's own cars, newest first.
+
+### `GET /requests`
+Contact and test drive requests, newest first. A seller gets the ones about their own cars, an admin gets all of them. They stay in the list when the car is deleted.
 
 ### `POST /models`
 Create a car. It is on the site right away. A seller's car belongs to that seller; a car added by an admin has no seller. Use `multipart/form-data` to include a picture.

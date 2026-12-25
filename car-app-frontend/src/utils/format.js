@@ -2,6 +2,11 @@ export const FUELS = ["Gasoline", "Diesel", "Hybrid", "Electric"];
 export const BODY_TYPES = ["SUV", "Sedan", "Hatchback", "Coupe", "Convertible", "Wagon", "Truck", "Van"];
 export const TRANSMISSIONS = ["Automatic", "Manual"];
 
+export const REQUEST_TYPES = { test_drive: "Test drive", contact: "Question" };
+
+export const formatDay = (value) =>
+  new Date(value).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
+
 export const formatPrice = (n) =>
   n == null || n === "" ? null : `$${Number(n).toLocaleString("en-US")}`;
 

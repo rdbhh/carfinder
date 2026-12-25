@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BrandController;
 use App\Http\Controllers\CarModelController;
+use App\Http\Controllers\CarRequestController;
 use Illuminate\Support\Facades\Route;
 
 // CORS is handled globally by Laravel using config/cors.php
@@ -14,6 +15,7 @@ Route::get('/brands/{id}/models', [CarModelController::class, 'byBrand']);
 
 Route::get('/models', [CarModelController::class, 'index']);
 Route::get('/models/{id}', [CarModelController::class, 'show']);
+Route::post('/models/{id}/requests', [CarRequestController::class, 'store'])->middleware('throttle:car-requests');
 
 // ---------- Accounts ----------
 Route::prefix('auth')->group(function () {
@@ -34,6 +36,7 @@ Route::prefix('auth')->group(function () {
 // ---------- Sellers (their own cars) and admins (every car) ----------
 Route::middleware(['auth:sanctum', 'role:seller,admin', 'throttle:60,1'])->group(function () {
     Route::get('/my/models', [CarModelController::class, 'mine']);
+    Route::get('/requests', [CarRequestController::class, 'index']);
     Route::post('/models', [CarModelController::class, 'store']);
     // File uploads can't be sent with PUT, so the frontend sends POST + _method=PUT
     Route::put('/models/{id}', [CarModelController::class, 'update']);
