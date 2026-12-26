@@ -141,6 +141,18 @@ Endpoints that need an account expect the header `Authorization: Bearer <token>`
 1. **Backend** on any PHP host. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, the `DB_*` values, `FRONTEND_URL` (the address of the deployed React app), and `MAIL_*` for a real mail service, so password reset emails arrive. Run `php artisan migrate --seed` and `php artisan storage:link`. Some hosts wipe uploaded files on every deploy, so use persistent storage there if you rely on uploads.
 2. **Frontend** on Netlify or Vercel. Set `VITE_API_URL` to the deployed API (ending in `/api`), build with `npm run build`, and publish `dist/`. The `public/_redirects` file (Netlify) and `vercel.json` make direct links like `/cars` work.
 
+## Speed: measure first
+
+I timed the BMW brand page on my computer (dev mode, browser cache off, middle of 3 runs) before changing anything.
+
+| | Before | After |
+|---|---|---|
+| Page with photos | 1116 ms | 562 ms |
+| Laravel request (`/brands/1/models`) | 140 ms | 23 ms |
+| MySQL query (cars of the brand) | 0.78 ms | 0.64 ms |
+
+The slowest part was Laravel: PHP compiled about 550 files again on every request. Fix: turn on OPcache with `zend_extension=opcache` in `php.ini`, then restart the backend.
+
 ## What I would add next
 
 - Email verification for new accounts
