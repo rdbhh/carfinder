@@ -2,6 +2,8 @@
 
 A full-stack car catalogue. Browse brands, search and filter cars, compare specs and price ranges, save favorites, and manage the catalogue from a built-in admin page.
 
+**All my projects:** [reda-bouich.vercel.app](https://reda-bouich.vercel.app/)
+
 **Stack:** React 19 · Vite · React Router · Laravel 12 · MySQL · REST JSON API
 
 | Home | Browse |
