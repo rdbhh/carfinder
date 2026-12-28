@@ -12,6 +12,10 @@ A full-stack car catalogue. Browse brands, search and filter cars, compare specs
 |---|---|
 | ![Car detail page](docs/screenshots/car-detail.png) | ![Admin page](docs/screenshots/admin.png) |
 
+**Compare up to three cars side by side**
+
+![Compare page with three cars](docs/screenshots/compare.png)
+
 ## Features
 
 **For visitors**

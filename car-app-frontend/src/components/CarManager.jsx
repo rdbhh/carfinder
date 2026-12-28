@@ -34,6 +34,8 @@ function CarManager({ title, subtitle, loadCars, canAddBrands = false, emptyMess
     () => [...(brandsReq.data || [])].sort((a, b) => a.name.localeCompare(b.name)),
     [brandsReq.data]
   );
+  // the other brands are only there to choose from when adding a car
+  const brandsWithCars = brands.filter((b) => b.models_count > 0).length;
 
   const visible = useMemo(() => {
     const term = filter.trim().toLowerCase();
@@ -88,7 +90,7 @@ function CarManager({ title, subtitle, loadCars, canAddBrands = false, emptyMess
 
       <div className="stat-row">
         <div className="stat-card"><span>{cars.length}</span>cars</div>
-        {canAddBrands && <div className="stat-card"><span>{brands.length}</span>brands</div>}
+        {canAddBrands && <div className="stat-card"><span>{brandsWithCars}</span>brands with cars</div>}
       </div>
 
       <div className="view-switch" role="group" aria-label="Show">
